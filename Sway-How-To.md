@@ -123,17 +123,9 @@ to resize the window. Pressing the *Esc* key will exit this mode.
 
 # Caveats and bugs
 
-Citadel includes the last stable release of Sway (0.15.x) that is based on 
-the `wlc` Wayland compositor library. This library has some known limitations
-and bugs. While known of the bugs are fatal, sometimes they result in weird
-behavior that must be managed -- such as very small pop-ups that must be 
-resized using the Window resizing shortcut (*Super+r*).
-
-The Sway team and others have created their own Wayland compositor library 
-(`wlroots`) that addresses the limitations of `wlc` as well as bringing many
-new improvements and features. They are working towards Sway version 1.0, that
-is based on the new library. Sway 1.0 is currently in alpha but will be 
-released soon. When it is stable, Citadel will be upgraded to include it.
+Citadel includes an alpha release of Sway 1.0. The alpha release is missing 
+some features and is not ready for general usage. It is included in Citadel
+for testing and development purposes.
 
 ## Status bar
 
@@ -150,10 +142,12 @@ as the GNOME shell. It also does this on-demand by listening for events instead
 of repeatedly querying for status updates on a periodic basis (like other 
 status tools). It will interact with the Sway status bar by querying status 
 information and then sending icons that reflect the status to be displayed by
-the status bar.
+the status bar. 
 
-**NOTE:** This is a work in progress -- there are some known bugs and missing 
-features.
+**NOTE:** `sgstatus` currently does not work in the Sway 1.0 alpha, for the
+following reasons:
+- `swaybar` doesn't have a tray implementation yet (as Sway 0.15.x did) so it cannot display icons
+- `sgstatus` does not support the i3bar text protocol for text status updates yet
 
 ## Launching applications
 
