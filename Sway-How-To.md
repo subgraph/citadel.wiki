@@ -6,7 +6,7 @@ window manager (which does not support Wayland).
 
 We have included Sway in Citadel as a secondary option for users who prefer not 
 to use GNOME. 
-
+XCURSOR_PATH
 Sway does not provide a full desktop environment. Some features that are 
 normally expected in a desktop environment are fulfilled either by running
 command-line applications or through the integration of additional tools. Where 
@@ -191,3 +191,43 @@ $ nmcli device wifi connect <ssid> --ask
 
 The `--ask` flag will cause `nmcli` to prompt you for the wifi password.
 
+## Taking screenshots 
+
+### Taking a screenshot with grim
+
+Citadel includes command-line tools for taking screenshots in Sway 1.0. The main tool is called `grim`, which handles taking the screen shots itself. To take a screenshot with `grim`, it must be run in the Citadel terminal. The following is an example of the various options:
+```
+citadel:~ $ grim 
+Usage: grim [options...] <output-file>
+
+  -h              Show help message and quit.
+  -s <factor>     Set the output image scale factor. Defaults to the
+                  greatest output scale factor.
+  -g <geometry>   Set the region to capture.
+  -o <output>     Set the output name to capture.
+```
+
+The simplest way to use `grim` is to run it with an output file:
+```
+citadel:~ $ grim screenshot.png
+```
+
+### Taking a screenshot of a region with slurp + grim
+
+The second tool is a supplement to `grim` called `slurp`. `slurp` lets you interactively select a region on the screen. Piping output from `slurp` to the geometry flag of `grim` will take a screenshot of the selected region, for example:
+```
+citadel:~ $ slurp | grim -g - screenshot.png
+```
+
+`slurp` has some other interesting options:
+```
+citadel:~ $ slurp -h
+Usage: slurp [options...]
+
+  -h         Show help message and quit.
+  -d         Display dimensions of selection.
+  -b #rrggbb Set background color.
+  -c #rrggbb Set border color.
+  -s #rrggbb Set selection color.
+  -w n       Set border weight.
+```
