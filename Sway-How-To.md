@@ -231,3 +231,8 @@ Usage: slurp [options...]
   -s #rrggbb Set selection color.
   -w n       Set border weight.
 ```
+
+### slurp cursor bug
+
+There is a bug in `slurp` that will cause it to crash. The bug description and workaround is here:
+https://github.com/subgraph/citadel/issues/12
