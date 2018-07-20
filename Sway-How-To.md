@@ -49,7 +49,9 @@ combination of *Super* and some other key.
 - Opening a Citadel terminal: Super+Shift+Enter
 - Opening the desktop launcher (Rofi): Super+d
 - Opening Nautilus in the current realm: Super+n
-- Locking the screen: Suoer+9
+- Locking the screen: Super+9
+- Take a screenshot: Super+PrtSc
+- Select a region and take a screenshot: Super+Shift+PrtSc
 
 The full configuration can be found in `/etc/sway/config` within Citadel. If 
 anything changes from this documentation, the config file is the canonical
@@ -189,9 +191,11 @@ $ nmcli device wifi connect <ssid> --ask
 
 The `--ask` flag will cause `nmcli` to prompt you for the wifi password.
 
-## Taking screenshots 
+## Taking screenshots from the command-line
 
-### Taking a screenshot with grim
+In addition to the keyboard shortcuts for taking screenshots, screenshots can be taken from the Citadel terminal.
+
+### Taking a screenshot from the command-line with grim
 
 Citadel includes command-line tools for taking screenshots in Sway 1.0. The main tool is called `grim`, which handles taking the screen shots itself. To take a screenshot with `grim`, it must be run in the Citadel terminal. The following is an example of the various options:
 ```
@@ -210,7 +214,7 @@ The simplest way to use `grim` is to run it with an output file:
 citadel:~ $ grim screenshot.png
 ```
 
-### Taking a screenshot of a region with slurp + grim
+### Taking a screenshot of a region from the command-line with slurp + grim
 
 The second tool is a supplement to `grim` called `slurp`. `slurp` lets you interactively select a region on the screen. Piping output from `slurp` to the geometry flag of `grim` will take a screenshot of the selected region, for example:
 ```
@@ -229,8 +233,3 @@ Usage: slurp [options...]
   -s #rrggbb Set selection color.
   -w n       Set border weight.
 ```
-
-### slurp cursor bug
-
-There is a bug in `slurp` that will cause it to crash. The bug description and workaround is here:
-https://github.com/subgraph/citadel/issues/12
