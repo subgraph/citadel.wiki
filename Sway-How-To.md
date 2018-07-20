@@ -5,9 +5,7 @@ Sway is a tiling window manager for Wayland. It is based on the i3 tiling
 window manager (which does not support Wayland).
 
 We have included Sway in Citadel as a secondary option for users who prefer not 
-to use GNOME. 
-XCURSOR_PATH
-Sway does not provide a full desktop environment. Some features that are 
+to use GNOME. Sway does not provide a full desktop environment. Some features that are 
 normally expected in a desktop environment are fulfilled either by running
 command-line applications or through the integration of additional tools. Where 
 possible, we plan to implement tools to make some common tasks
