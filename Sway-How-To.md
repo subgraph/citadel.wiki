@@ -13,33 +13,10 @@ easier for the user.
 
 # Enabling the Sway session
 
-Currently, enabling the Sway session requires making changes to the
-GDM configuration in Citadel. In the future, it will be easier
-to setup a default session persistently.
-
-To enable Sway as a session option, disable automatic login by commenting out
-the following lines in `/etc/gdm/custom.conf`:
+The Sway session can be started by editing the kernel command line during boot (pressing either *Tab* or *e*) and adding the following command-line argument:
 ```
-AutomaticLoginEnable=true
-AutomaticLogin=citadel
+citadel.sway
 ```
-
-**NOTE:** The Citadel root filesystem must be mounted read-write to change this
-configuration file. Also, these changes won't persist between updates 
-to the Citadel root filesytem. 
-
-After rebooting, you will be presented with a login screen that has the option
-to change the session. 
-
-## Switching sessions
-
-It is important to note that changing between GNOME and Sway (and vice versa)
-without rebooting may cause problems. This is related to PulseAudio -- 
-the systemd-nspawn setup requires the PulseAudio socket to be mounted prior to 
-launching containers. Changing sessions without rebooting may cause the socket 
-to not be mounted -- this may prevent containers from launching or may cause 
-sound to be unavailable in the session.
-
 # Basic keyboard shortcuts
 
 The Sway modifier key is the *Super* (Windows) key. Each shortcut is a 
@@ -47,7 +24,7 @@ combination of *Super* and some other key.
 
 - Opening a terminal in the current realm: Super+Enter
 - Opening a Citadel terminal: Super+Shift+Enter
-- Opening the desktop launcher (Rofi): Super+d
+- Opening the desktop launcher (`sgflow`): Super+d
 - Opening Nautilus in the current realm: Super+n
 - Locking the screen: Super+9
 - Take a screenshot: Super+PrtSc
@@ -121,11 +98,9 @@ Floating windows can be resized using the *Super+r* shortcut on the focused
 window. This puts the window into resize mode. The arrow keys can then be used
 to resize the window. Pressing the *Esc* key will exit this mode.
 
-# Caveats and bugs
+# Caveats
 
-Citadel includes an alpha release of Sway 1.0. The alpha release is missing 
-some features and is not ready for general usage. It is included in Citadel
-for testing and development purposes.
+Citadel includes a stable 1.x release of Sway. This should work for users who are already comfortable using Sway and using the command-line to perform certain actions. However, we consider Sway support in Citadel to be a work-in-progress and there are certain convenience features missing that we intend to implement.
 
 ## Status bar
 
@@ -144,26 +119,13 @@ status tools). It will interact with the Sway status bar by querying status
 information and then sending icons that reflect the status to be displayed by
 the status bar. 
 
-**NOTE:** `sgstatus` currently does not work in the Sway 1.0 alpha, for the
-following reasons:
-- `swaybar` doesn't have a tray implementation yet (as Sway 0.15.x did) so it cannot display icons
-- `sgstatus` does not support the i3bar text protocol for text status updates yet
+**NOTE:** `sgstatus` currently does not work in citadel, for the
+following reasons -- this needs to be fixed to work with the current tray impplementation in Sway 1.0.
 
 ## Launching applications
 
-Currently, applications are launched using a combination of the Rofi launcher 
-and a wrapper we wrote called `sgmenu` that will find the desktop applications
-and launch them properly in realms.
-
-## Default window modes for applications
-
-Sway can be configured to set default modes for specific applications. Some 
-applications just work better in floating mode. We will likely include 
-application settings for applications that are known to work better in floating
-mode. 
-
-It is still possible to change the mode manually when an application 
-is running.
+Applications are launched using a custom launcher we wrote called `sgflow`. Activating the launcher will present the
+user with a dialog to search and launch applications. Pressing *Esc* will close the dialog.
 
 ## Connecting to wifi
 
